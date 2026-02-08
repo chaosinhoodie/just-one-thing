@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Just One Thing</title>
+<meta name="description" content="ADHD-friendly task randomizer for household chores. No lists, no guilt. Just one thing.">
+<meta name="theme-color" content="#e8553a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="One Thing">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icons/icon-192.svg">
+<link rel="apple-touch-icon" href="icons/icon-192.svg">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+  <header class="header">
+    <div class="lang-toggle">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="de">DE</button>
+    </div>
+    <h1>Just One Thing</h1>
+    <p data-i18n="subtitle">Because one is enough</p>
+  </header>
+
+  <nav class="nav">
+    <button class="nav-btn active" data-screen="roll" data-i18n="roll">Roll</button>
+    <button class="nav-btn" data-screen="tasks" data-i18n="tasks">Tasks</button>
+    <button class="nav-btn" data-screen="log" data-i18n="log">Log</button>
+  </nav>
+
+  <!-- ROLL SCREEN -->
+  <div class="screen active" id="screen-roll">
+    <div class="energy-section">
+      <div class="energy-label" data-i18n="energyLabel">How's your energy?</div>
+      <div class="energy-options">
+        <button class="energy-btn selected" data-level="low">
+          <span class="energy-icon">🪫</span> <span data-i18n="low">Low</span>
+        </button>
+        <button class="energy-btn" data-level="medium">
+          <span class="energy-icon">⚡</span> <span data-i18n="medium">Medium</span>
+        </button>
+        <button class="energy-btn" data-level="high">
+          <span class="energy-icon">🔥</span> <span data-i18n="high">High</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="category-filter">
+      <button class="category-toggle" id="catToggle">
+        <span class="arrow">▸</span> <span data-i18n="filterByRoom">Filter by room</span>
+      </button>
+      <div class="category-chips" id="catChips"></div>
+    </div>
+
+    <div class="dice-area" id="diceArea">
+      <div class="dice-prompt" data-i18n-html="dicePrompt">Pick your energy level.<br>Then roll the dice.</div>
+      <div class="dice-wrapper" id="diceBtn">
+        <div class="dice-scene">
+          <div class="dice-cube" id="diceCube">
+            <div class="dice-face face-front">
+              <span class="dot center"></span>
+            </div>
+            <div class="dice-face face-back">
+              <span class="dot top-left"></span>
+              <span class="dot top-right"></span>
+              <span class="dot mid-left"></span>
+              <span class="dot mid-right"></span>
+              <span class="dot bottom-left"></span>
+              <span class="dot bottom-right"></span>
+            </div>
+            <div class="dice-face face-right">
+              <span class="dot top-right"></span>
+              <span class="dot center"></span>
+              <span class="dot bottom-left"></span>
+            </div>
+            <div class="dice-face face-left">
+              <span class="dot top-left"></span>
+              <span class="dot top-right"></span>
+              <span class="dot bottom-left"></span>
+              <span class="dot bottom-right"></span>
+            </div>
+            <div class="dice-face face-top">
+              <span class="dot top-left"></span>
+              <span class="dot top-right"></span>
+              <span class="dot center"></span>
+              <span class="dot bottom-left"></span>
+              <span class="dot bottom-right"></span>
+            </div>
+            <div class="dice-face face-bottom">
+              <span class="dot top-left"></span>
+              <span class="dot top-right"></span>
+              <span class="dot mid-left"></span>
+              <span class="dot mid-right"></span>
+              <span class="dot bottom-left"></span>
+              <span class="dot center"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dice-hint" data-i18n="tapToRoll">tap to roll</div>
+    </div>
+
+    <div class="task-result" id="taskResult">
+      <div class="result-card" id="resultCard">
+        <div class="result-tags" id="resultTags"></div>
+        <div class="result-task-name" id="resultName"></div>
+        <div class="result-actions">
+          <button class="btn-primary" id="btnDoIt" data-i18n="letsDoIt">Let's do it ✓</button>
+          <div class="btn-row">
+            <button class="btn-secondary" id="btnNext" data-i18n="nahNext">Nah, next one</button>
+            <button class="btn-secondary" id="btnTimer" data-i18n="timer">⏱ Timer</button>
+          </div>
+        </div>
+      </div>
+      <div class="reroll-quip" id="rerollQuip"></div>
+
+      <div class="timer-display" id="timerDisplay">
+        <div class="timer-time" id="timerTime">10:00</div>
+        <div class="timer-label" data-i18n="timerLabel">Just this long. You got it.</div>
+        <div class="timer-select" id="timerSelect">
+          <button class="timer-option" data-min="5">5 min</button>
+          <button class="timer-option selected" data-min="10">10 min</button>
+          <button class="timer-option" data-min="15">15 min</button>
+          <button class="timer-option" data-min="20">20 min</button>
+        </div>
+        <div class="timer-buttons">
+          <button class="timer-btn" id="timerStart" data-i18n="timerStart">Start</button>
+          <button class="timer-btn done" id="timerDone" data-i18n="timerDone">Done!</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="completion-screen" id="completionScreen">
+      <div class="completion-emoji">✨</div>
+      <div class="completion-message" id="completionMsg"></div>
+      <div class="completion-task" id="completionTask"></div>
+      <div class="completion-actions">
+        <button class="btn-primary" id="btnRollAgain" data-i18n="rollAgain">Roll again</button>
+        <button class="btn-secondary" id="btnDone" data-i18n="doneForNow">I'm done for now</button>
+      </div>
+    </div>
+
+    <div class="summary-screen" id="summaryScreen">
+      <div class="summary-emoji">🏆</div>
+      <div class="summary-headline" id="summaryHeadline"></div>
+      <div class="summary-message" id="summaryMessage"></div>
+      <div class="summary-list" id="summaryList"></div>
+      <div class="summary-closer" id="summaryCloser"></div>
+      <div class="summary-actions">
+        <button class="btn-primary" id="btnSummaryClose" data-i18n="proudOfMe">That's enough. I'm proud of me.</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASKS SCREEN -->
+  <div class="screen" id="screen-tasks">
+    <div class="tasks-header">
+      <div class="tasks-title" data-i18n="yourTaskPool">Your Task Pool</div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <div class="task-count-badge" id="taskCountBadge"></div>
+        <button class="btn-add-task" id="btnAddTask" data-i18n="addTask">+ Add task</button>
+      </div>
+    </div>
+    <div id="tasksList"></div>
+  </div>
+
+  <!-- LOG SCREEN -->
+  <div class="screen" id="screen-log">
+    <div id="logContent"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="addTaskModal">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">&times;</button>
+    <div class="modal-title" data-i18n="addTaskTitle">Add a task</div>
+    <div class="modal-subtitle" data-i18n="addTaskSubtitle">Make it specific. One action. One surface. You know the drill.</div>
+
+    <div class="modal-field">
+      <label class="modal-label" data-i18n="taskNameLabel">What's the task?</label>
+      <input type="text" class="modal-input" id="newTaskName" placeholder="e.g. Wipe down the coffee table" maxlength="100">
+    </div>
+
+    <div class="modal-field">
+      <label class="modal-label" data-i18n="energyLevelLabel">Energy level</label>
+      <div class="modal-options" id="modalEnergy">
+        <button class="modal-option selected" data-value="low">🪫 Low</button>
+        <button class="modal-option" data-value="medium">⚡ Medium</button>
+        <button class="modal-option" data-value="high">🔥 High</button>
+      </div>
+    </div>
+
+    <div class="modal-field">
+      <label class="modal-label" data-i18n="categoryLabel">Category</label>
+      <select class="modal-select" id="newTaskCategory">
+        <option value="Kitchen">Kitchen</option>
+        <option value="Bathroom">Bathroom</option>
+        <option value="Laundry">Laundry</option>
+        <option value="Living Areas">Living Areas</option>
+        <option value="Bedroom">Bedroom</option>
+        <option value="General">General</option>
+        <option value="Chaos Recovery">🖤 Chaos Recovery</option>
+      </select>
+    </div>
+
+    <div class="modal-field">
+      <label class="modal-label" data-i18n="estTimeLabel">Estimated time</label>
+      <div class="modal-options" id="modalTime">
+        <button class="modal-option" data-value="3">3m</button>
+        <button class="modal-option" data-value="5">5m</button>
+        <button class="modal-option selected" data-value="10">10m</button>
+        <button class="modal-option" data-value="15">15m</button>
+        <button class="modal-option" data-value="20">20m</button>
+        <button class="modal-option" data-value="30">30m</button>
+      </div>
+    </div>
+
+    <div class="modal-error" id="modalError"></div>
+    <button class="btn-primary modal-submit" id="btnSubmitTask" data-i18n="addTaskBtn">Add task</button>
+  </div>
+</div>
+
+<div class="confetti-container" id="confetti"></div>
+
+<script src="js/tasks.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

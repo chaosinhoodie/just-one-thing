@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Dark rounded square background -->
+  <rect width="512" height="512" rx="102" ry="102" fill="#0d0d0f"/>
+
+  <!-- Dice body -->
+  <rect x="96" y="96" width="320" height="320" rx="48" ry="48" fill="none" stroke="#e8553a" stroke-width="14"/>
+
+  <!-- Dice dots - showing the "1" face (one dot in center) to match "Just One Thing" -->
+  <circle cx="256" cy="256" r="42" fill="#e8553a"/>
+</svg>
